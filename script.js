@@ -554,96 +554,104 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Interactive Image Functionality
 function initializeInteractiveImage() {
-    // Facility Information Database
+    // Comprehensive Alliance University Information Database
     const facilityInfo = {
         'academic-programs': {
             title: 'Academic Programs',
             icon: '🎓',
-            description: 'Discover our comprehensive range of academic programs designed to shape future leaders and innovators.',
+            description: 'Alliance University offers 11 specialized schools with comprehensive programs across multiple disciplines, focusing on innovation and industry-aligned curriculum.',
             details: {
-                title: 'Programs Offered',
+                title: '11 Schools & Academic Programs',
                 content: [
-                    'B.Tech (Computer Science, AI/ML, Aerospace, Mechanical, Civil, ECE)',
-                    'MBA (IACBE Accredited with multiple specializations)',
-                    'Law Programs (BA LLB, BBA LLB, LLM)',
-                    'Design Programs (UI/UX, Product Design)',
-                    'BCom, BBA, and PhD Programs',
-                    'Industry-aligned curriculum with practical exposure',
-                    'International collaborations and exchange programs'
+                    '<strong>B.Tech Programs:</strong> Computer Science, AI/ML, Aerospace, Mechanical, Civil, ECE, Cyber Security, Cloud Computing, Blockchain, IoT',
+                    '<strong>MBA Program:</strong> IACBE Accredited, AACSB Member, ranked 3rd Best Private B-School in India',
+                    '<strong>Law Programs:</strong> BA LLB (5 years), BBA LLB (5 years), LLB (3 years), LLM (1-2 years), PhD in Law',
+                    '<strong>Design Programs:</strong> Game Design, Interaction Design, Interior Design, Product Design, Transportation Design',
+                    '<strong>Liberal Arts:</strong> Media Studies, Creative Writing, Economics, Film & Media Studies',
+                    '<strong>Science Programs:</strong> Applied Mathematics, Computer Science, Data Science, Psychology, Statistics',
+                    '<strong>Business Programs:</strong> BBA (Business Analytics, FinTech, E-Commerce), BCom (Hons)',
+                    '<strong>Doctoral Programs:</strong> PhD in Management, Engineering, Law, Economics, Liberal Arts',
+                    '<strong>Specialized Schools:</strong> Advanced Computing, Applied Engineering, Economics, Performing Arts',
+                    '<strong>Accreditations:</strong> UGC recognized, QS IGAUGE Diamond rating, NIRF ranked'
                 ]
             }
         },
         'career-guidance': {
-            title: 'Career Guidance',
+            title: 'Career Guidance & Placements',
             icon: '👨‍💼',
-            description: 'Get comprehensive career guidance and placement support to launch your professional journey.',
+            description: 'Alliance University\'s Career Advancement and Networking (CAN) Cell provides comprehensive placement support with 800+ recruiting companies and consistent 93% placement rate.',
             details: {
-                title: 'Career Support Services',
+                title: 'Placement Excellence (2024 Statistics)',
                 content: [
-                    '800+ recruiting companies including Fortune 500',
-                    'Average placement package: ₹8.3 LPA',
-                    'Highest placement package: ₹60 LPA',
-                    'Dedicated Career Development Center',
-                    'Industry mentorship programs',
-                    'Resume building and interview preparation',
-                    'Internship opportunities with leading companies',
-                    'Entrepreneurship development programs'
+                    '<strong>Placement Highlights:</strong> 93% placement rate, 800+ recruiting companies, 6,000+ job offers',
+                    '<strong>Package Details:</strong> Highest ₹60.10 LPA (B.Tech CSE), Average ₹8.5 LPA, 11.8% growth in MBA packages',
+                    '<strong>Top Recruiters:</strong> Amazon, Google, Microsoft, IBM, Deloitte, PwC, KPMG, Ernst & Young, HCL, TCS',
+                    '<strong>Sector Distribution:</strong> IT/ITES (25%), Research & Consulting (20%), Business Development (15%), Finance (10%)',
+                    '<strong>Career Services:</strong> One-on-one career counseling, mock interviews, resume building, skill development',
+                    '<strong>Industry Exposure:</strong> Guest lectures, corporate events, workshops, live projects, internships',
+                    '<strong>Alumni Network:</strong> Strong professional connections across industries, mentorship programs',
+                    '<strong>International Opportunities:</strong> Global placement support, MoUs with international companies',
+                    '<strong>Entrepreneurship Support:</strong> Startup incubation, business plan development, funding assistance',
+                    '<strong>Contact:</strong> careers@alliance.edu.in, can.alliance.edu.in'
                 ]
             }
         },
         'campus-life': {
-            title: 'Campus Life',
+            title: 'Campus Life & Facilities',
             icon: '🏛️',
-            description: 'Experience vibrant campus life with modern facilities and a thriving student community.',
+            description: 'Experience vibrant campus life on our 55+ acre green campus with state-of-the-art infrastructure, modern facilities, and a thriving student community.',
             details: {
-                title: 'Campus Facilities',
+                title: 'World-Class Campus Infrastructure',
                 content: [
-                    '60-acre sprawling green campus',
-                    'State-of-the-art laboratories and research centers',
-                    'Modern library with extensive digital resources',
-                    'Sports facilities: cricket, football, basketball courts',
-                    'Comfortable hostel accommodation',
-                    'Multiple dining options and cafeterias',
-                    'Student activity centers and clubs',
-                    'Health center and wellness facilities'
+                    '<strong>Campus Overview:</strong> 55+ acres with lush greenery, fully Wi-Fi enabled, air-conditioned classrooms',
+                    '<strong>Library:</strong> 50,000 sq ft independent building, seating for 1,000+ students, extensive digital resources',
+                    '<strong>Hostels:</strong> 6 hostels (boys & girls), single/double/triple sharing, 24x7 internet, ₹60,000-₹96,000 fees',
+                    '<strong>Sports Facilities:</strong> Cricket & football fields, basketball court, volleyball court, gymnasium, badminton court',
+                    '<strong>Recreation:</strong> Dancing/Zumba studio, yoga studio, table tennis, expert instructors available',
+                    '<strong>Student Clubs:</strong> Marketrix, Prometheus, Genesis, Legal Aid Cell, Rotaract Club, Human Rights Cell',
+                    '<strong>Cultural Activities:</strong> Debate, dance, drama, fashion shows, Athlos sports event (40 colleges)',
+                    '<strong>Dining:</strong> Food court with 4 dining areas, multi-cuisine meals 4 times daily, veg & non-veg options',
+                    '<strong>Health Services:</strong> Health center with resident doctor, 24x7 ambulance, psychological counselors',
+                    '<strong>Other Amenities:</strong> ATMs, saloons, bookstores, modern laundry, transportation buses, guest house'
                 ]
             }
         },
         'scholarships': {
-            title: 'Scholarships',
+            title: 'Scholarships & Financial Aid',
             icon: '💰',
-            description: 'Explore our generous scholarship programs totaling ₹6 crores in financial assistance.',
+            description: 'Alliance University offers scholarships worth ₹6 crores for high-achieving students, with merit-based and need-based financial assistance up to 100% fee waiver.',
             details: {
-                title: 'Scholarship Opportunities',
+                title: 'Comprehensive Scholarship Programs',
                 content: [
-                    '₹6 crores in total scholarship funding',
-                    'Merit-based scholarships up to 100% fee waiver',
-                    'Need-based financial assistance',
-                    'Sports excellence scholarships',
-                    'Cultural talent scholarships',
-                    'Alumni scholarship programs',
-                    'Government scholarship facilitation',
-                    'Easy EMI and payment plans available'
+                    '<strong>Total Funding:</strong> ₹6 crores in scholarship pool across all programs',
+                    '<strong>Merit Scholarships:</strong> Up to 100% tuition fee waiver for 95%+ in Class X, XII',
+                    '<strong>AUSAT Scholarships:</strong> 25% fee waiver for 90%+ percentile + 80%+ academics',
+                    '<strong>National Entrance:</strong> Up to 50% fee waiver based on JEE Mains/SAT scores for B.Tech',
+                    '<strong>Sports Scholarships:</strong> 100% fee waiver + free accommodation for international level participation',
+                    '<strong>Category-Based:</strong> SC/ST scholarships, differently abled support (40% disability)',
+                    '<strong>Financial Need:</strong> Income-based assistance, tax return evaluation for eligibility',
+                    '<strong>Alumni Benefits:</strong> Scholarships for family members (spouses, children, siblings)',
+                    '<strong>PhD Support:</strong> ₹35,000 monthly fellowship + ₹25,000 annual research allowance',
+                    '<strong>Application:</strong> scholarship.au@alliance.edu.in, July 30th renewal deadline, personal interview required'
                 ]
             }
         }
     };
 
-    // Setup hotspots
-    const hotspots = document.querySelectorAll('.hotspot');
-    hotspots.forEach(hotspot => {
-        hotspot.addEventListener('click', (e) => {
+    // Setup info cards
+    const infoCards = document.querySelectorAll('.info-card');
+    infoCards.forEach(card => {
+        card.addEventListener('click', (e) => {
             const section = e.currentTarget.getAttribute('data-section');
             showModal(section, facilityInfo);
         });
 
-        // Add hover effects
-        hotspot.addEventListener('mouseenter', (e) => {
-            e.currentTarget.style.transform = 'scale(1.2)';
-        });
-
-        hotspot.addEventListener('mouseleave', (e) => {
-            e.currentTarget.style.transform = 'scale(1)';
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                const section = e.currentTarget.getAttribute('data-section');
+                showModal(section, facilityInfo);
+            }
         });
     });
 

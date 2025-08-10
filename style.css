@@ -801,13 +801,13 @@ body {
     }
 }
 
-/* Interactive University Image Section */
-.university-facilities-section {
+/* Interactive Information Cards Section */
+.university-info-section {
     padding: 60px 0;
     background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
 }
 
-.university-facilities-section h2 {
+.university-info-section h2 {
     color: #1e3a8a;
     font-size: 2.5rem;
     font-weight: 700;
@@ -815,105 +815,106 @@ body {
     margin-bottom: 10px;
 }
 
-.university-facilities-section p {
+.university-info-section p {
     text-align: center;
     color: #64748b;
     font-size: 1.1rem;
     margin-bottom: 40px;
 }
 
-.interactive-image-container {
-    position: relative;
-    max-width: 800px;
+.info-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
     margin: 0 auto;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    padding: 0 20px;
+}
+
+.info-card {
     background: white;
-    padding: 20px;
-}
-
-.university-facilities-image {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 15px;
-}
-
-/* Hotspot Styles */
-.hotspot {
-    position: absolute;
-    cursor: pointer;
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
-    z-index: 10;
-}
-
-.hotspot:hover {
-    transform: scale(1.1);
-}
-
-.hotspot-pulse {
-    width: 20px;
-    height: 20px;
-    background: #3b82f6;
-    border-radius: 50%;
+    cursor: pointer;
     position: relative;
-    animation: pulse 2s infinite;
+    overflow: hidden;
+    border: 2px solid transparent;
 }
 
-.hotspot-pulse::before {
-    content: '';
-    position: absolute;
-    top: -10px;
-    left: -10px;
-    right: -10px;
-    bottom: -10px;
-    border: 2px solid #3b82f6;
+.info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(30, 58, 138, 0.15);
+    border-color: #3b82f6;
+}
+
+.info-card:focus {
+    outline: none;
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(30, 58, 138, 0.15);
+    border-color: #3b82f6;
+}
+
+.card-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
     border-radius: 50%;
-    animation: ripple 2s infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    transition: all 0.3s ease;
 }
 
-.hotspot-label {
+.info-card:hover .card-icon {
+    transform: scale(1.1);
+    background: linear-gradient(135deg, #1e40af, #3730a3);
+}
+
+.info-card h3 {
+    color: #1e3a8a;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    color: #64748b;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+.card-hover-overlay {
     position: absolute;
-    top: -35px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(30, 58, 138, 0.9);
-    color: white;
-    padding: 5px 10px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    white-space: nowrap;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(30, 64, 175, 0.9));
+    display: flex;
+    align-items: center;
+    justify-content: center;
     opacity: 0;
     transition: opacity 0.3s ease;
-    pointer-events: none;
+    border-radius: 18px;
 }
 
-.hotspot:hover .hotspot-label {
+.info-card:hover .card-hover-overlay {
     opacity: 1;
 }
 
-/* Positioning hotspots based on image layout */
-.academic-programs-hotspot {
-    top: 15%;
-    left: 20%;
-}
-
-.career-guidance-hotspot {
-    top: 15%;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.campus-life-hotspot {
-    top: 15%;
-    right: 20%;
-}
-
-.scholarships-hotspot {
-    bottom: 35%;
-    left: 20%;
+.card-hover-overlay span {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 /* Modal Styles */
@@ -1105,23 +1106,34 @@ body {
     }
 }
 
-/* Mobile responsive updates for interactive image */
+/* Mobile responsive updates for info cards */
 @media (max-width: 768px) {
-    .university-facilities-section {
+    .university-info-section {
         padding: 40px 0;
     }
     
-    .university-facilities-section h2 {
+    .university-info-section h2 {
         font-size: 2rem;
     }
     
-    .interactive-image-container {
-        padding: 15px;
+    .info-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 15px;
     }
     
-    .hotspot-label {
-        font-size: 0.7rem;
-        padding: 4px 8px;
+    .info-card {
+        padding: 30px 20px;
+    }
+    
+    .card-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    .info-card h3 {
+        font-size: 1.3rem;
     }
     
     .modal-content {
@@ -1143,5 +1155,19 @@ body {
     .btn-secondary {
         width: 100%;
         text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .info-cards-grid {
+        padding: 0 10px;
+    }
+    
+    .info-card {
+        padding: 25px 15px;
+    }
+    
+    .university-info-section h2 {
+        font-size: 1.8rem;
     }
 }

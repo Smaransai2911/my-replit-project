@@ -73,31 +73,59 @@
         </div>
     </main>
 
-    <!-- Interactive University Image Section -->
-    <section class="university-facilities-section">
+    <!-- Interactive Information Cards Section -->
+    <section class="university-info-section">
         <div class="container">
             <h2>Explore Our University</h2>
             <p>Click on any section below to learn more about Alliance University facilities and programs</p>
             
-            <div class="interactive-image-container">
-                <img src="attached_assets/image_1754802179931.png" alt="Alliance University Facilities" class="university-facilities-image" id="universityFacilitiesImage">
-                
-                <!-- Hotspot overlays positioned over each section -->
-                <div class="hotspot academic-programs-hotspot" data-section="academic-programs" title="Click to learn about Academic Programs">
-                    <div class="hotspot-pulse"></div>
-                    <div class="hotspot-label">Academic Programs</div>
+            <div class="info-cards-grid">
+                <!-- Academic Programs Card -->
+                <div class="info-card" data-section="academic-programs" role="button" tabindex="0" aria-label="Click to learn about Academic Programs">
+                    <div class="card-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Academic Programs</h3>
+                    <p>B.Tech, MBA, Law, Design & more</p>
+                    <div class="card-hover-overlay">
+                        <span>Click to explore</span>
+                    </div>
                 </div>
-                <div class="hotspot career-guidance-hotspot" data-section="career-guidance" title="Click to learn about Career Guidance">
-                    <div class="hotspot-pulse"></div>
-                    <div class="hotspot-label">Career Guidance</div>
+
+                <!-- Career Guidance Card -->
+                <div class="info-card" data-section="career-guidance" role="button" tabindex="0" aria-label="Click to learn about Career Guidance">
+                    <div class="card-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Career Guidance</h3>
+                    <p>Placement support & industry connections</p>
+                    <div class="card-hover-overlay">
+                        <span>Click to explore</span>
+                    </div>
                 </div>
-                <div class="hotspot campus-life-hotspot" data-section="campus-life" title="Click to learn about Campus Life">
-                    <div class="hotspot-pulse"></div>
-                    <div class="hotspot-label">Campus Life</div>
+
+                <!-- Campus Life Card -->
+                <div class="info-card" data-section="campus-life" role="button" tabindex="0" aria-label="Click to learn about Campus Life">
+                    <div class="card-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>Campus Life</h3>
+                    <p>Modern facilities & vibrant community</p>
+                    <div class="card-hover-overlay">
+                        <span>Click to explore</span>
+                    </div>
                 </div>
-                <div class="hotspot scholarships-hotspot" data-section="scholarships" title="Click to learn about Scholarships">
-                    <div class="hotspot-pulse"></div>
-                    <div class="hotspot-label">Scholarships</div>
+
+                <!-- Scholarships Card -->
+                <div class="info-card" data-section="scholarships" role="button" tabindex="0" aria-label="Click to learn about Scholarships">
+                    <div class="card-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Scholarships</h3>
+                    <p>₹6 crores in financial assistance</p>
+                    <div class="card-hover-overlay">
+                        <span>Click to explore</span>
+                    </div>
                 </div>
             </div>
         </div>

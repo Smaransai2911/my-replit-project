@@ -1,0 +1,68 @@
+Create a professional, fully responsive university chatbot web app with the following features and structure:
+
+1. **Landing & Conversational Flow**
+- On load, show a friendly greeting: “Hello! Welcome to Alliance University Assistant. I’m here to help you.”
+- Then ask user for:
+   • Full Name  
+   • Phone Number (validate 10 digits)  
+   • Email (validate format)  
+- Only after all three are collected, proceed to handle queries.
+
+2. **Clickable Information Cards**
+- Display four clickable cards (as shown in the provided image):
+   • Academic Programs  
+   • Career Guidance  
+   • Campus Life  
+   • Scholarships  
+- When a user clicks any card:
+   • Show a popup or side panel with **all relevant data** drawn from the real Alliance University site (https://www.alliance.edu.in/)—e.g., list of B.Tech/MBA/Law/Design programs, placement stats, campus facilities, scholarships details.
+- Ensure the card click interactions are smooth and accessible, with animations, close buttons, and keyboard navigable.
+
+3. **Full Coverage of University Info**
+- The app should include:
+   • **Academic Programs** – list every course, specialization, and school/department.
+   • **Career Guidance / Placements** – placement rates, average salaries, notable recruiters, placement process.
+   • **Campus Life** – hostel, infrastructure, clubs, events, student support.
+   • **Scholarships** – types, eligibility criteria, amounts, application deadlines.
+   • **Faculty Info** – highlight faculty profiles, departments, research areas (if present on the site).
+- You may scrape data from alliance.edu.in or embed structured lists manually; ensure it’s complete and matches the live site.
+
+4. **Bot Interaction**
+- Once user details are collected, the user can type queries in chat, such as:
+   • “Tell me about B.Tech programs”  
+   • “Placement stats for MBA”  
+   • “Scholarship criteria”  
+   • “Who are the faculty in the Design department?”  
+- The bot should respond with the relevant info (sourced from your data).
+- If user says “bye”, “exit”, or “goodbye”, bot replies: “It was a pleasure assisting you! Thanks for using the Alliance University Assistant. Have a great day!”
+
+5. **UI / Design Expectations**
+- Clean, modern, mobile-first design (use Alliance colors: blue, white, gold).
+- Chat interface with:
+   • Branded bot avatar  
+   • Rounded chat bubbles  
+   • Typing indicator animations  
+   • Scrollable chat area, input box  
+- Card UI with hover effects, clear icons/text, and accessible popups.
+
+6. **Technical Structure**
+- Build using plain **HTML**, **CSS**, and **JavaScript** (no heavy frameworks needed).
+- Suggested files:
+   • `index.html`  
+   • `styles.css`  
+   • `app.js`  
+   • `assets/` (for image + icons)
+- Use **sessionStorage** to keep user name/phone/email during the session.
+- Inline scripts or modular based on Replit generation—just ensure it runs immediately.
+
+7. **Deliverables**
+- Full working code that runs immediately in Replit.
+- Commented and organized code for easy editing later.
+- A readme with instructions:  
+   - “Run it, input user details, click cards, ask queries, type ‘bye’ to test farewell.”
+
+---
+
+If you paste this into Replit’s Generate feature (and upload your image assets accordingly), it should produce a polished, fully interactive version of the assistant—with correct data and UX polish.
+
+Let me know if you’d like me to also draft the actual HTML/CSS/JS code now so it’s ready-to-run without depending on generative outcomes!
