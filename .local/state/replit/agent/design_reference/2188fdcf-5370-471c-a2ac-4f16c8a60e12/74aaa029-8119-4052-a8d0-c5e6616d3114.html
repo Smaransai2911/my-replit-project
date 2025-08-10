@@ -1,0 +1,385 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Chat Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'typing': 'typing 1.5s infinite',
+                        'bounce-dots': 'bounce 1.4s infinite both',
+                    },
+                    keyframes: {
+                        typing: {
+                            '0%': { opacity: '0.4' },
+                            '50%': { opacity: '1' },
+                            '100%': { opacity: '0.4' }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 font-sans">
+    <!-- @COMPONENT: ChatContainer -->
+    <div class="flex flex-col h-screen max-w-4xl mx-auto bg-white shadow-lg">
+        
+        <!-- @COMPONENT: ChatHeader -->
+        <header class="bg-blue-600 text-white p-4 shadow-sm">
+            <div class="flex items-center space-x-3">
+                <!-- University logo placeholder -->
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-graduation-cap text-blue-600 text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-semibold">University Assistant</h1>
+                    <p class="text-blue-100 text-sm">Online • Ready to help</p>
+                </div>
+            </div>
+        </header>
+        <!-- @END_COMPONENT: ChatHeader -->
+
+        <!-- @COMPONENT: MessagesContainer -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-4" id="messagesContainer">
+            
+            <!-- Welcome message from bot -->
+            <!-- @COMPONENT: BotMessage -->
+            <div class="flex items-start space-x-3">
+                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-graduation-cap text-blue-600 text-sm"></i>
+                </div>
+                <div class="bg-slate-100 rounded-lg rounded-tl-none p-3 max-w-md">
+                    <p class="text-slate-800" data-mock="true">Hello! I'm your university assistant. I can help you with information about courses, admissions, campus facilities, and more. How can I assist you today?</p>
+                    <span class="text-xs text-slate-500 mt-1 block">Just now</span>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: BotMessage -->
+
+            <!-- Sample user message -->
+            <!-- @COMPONENT: UserMessage -->
+            <div class="flex items-start space-x-3 justify-end">
+                <div class="bg-blue-600 text-white rounded-lg rounded-tr-none p-3 max-w-md">
+                    <p data-mock="true">Hi! I'd like to know about the computer science program requirements.</p>
+                    <span class="text-xs text-blue-200 mt-1 block">2 minutes ago</span>
+                </div>
+                <div class="w-8 h-8 bg-slate-300 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-user text-slate-600 text-sm"></i>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: UserMessage -->
+
+            <!-- Bot response -->
+            <!-- @COMPONENT: BotMessage -->
+            <div class="flex items-start space-x-3">
+                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-graduation-cap text-blue-600 text-sm"></i>
+                </div>
+                <div class="bg-slate-100 rounded-lg rounded-tl-none p-3 max-w-md">
+                    <p class="text-slate-800" data-mock="true">Great question! For our Computer Science program, you'll need:</p>
+                    <ul class="text-slate-800 mt-2 space-y-1" data-mock="true">
+                        <li>• High school diploma with minimum 3.0 GPA</li>
+                        <li>• Math: Algebra II and Pre-Calculus</li>
+                        <li>• Science: Physics or Chemistry recommended</li>
+                        <li>• SAT score of 1200+ or ACT 26+</li>
+                    </ul>
+                    <p class="text-slate-800 mt-2" data-mock="true">Would you like more details about any specific requirement?</p>
+                    <span class="text-xs text-slate-500 mt-1 block">1 minute ago</span>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: BotMessage -->
+
+            <!-- Typing indicator (hidden by default) -->
+            <!-- @COMPONENT: TypingIndicator -->
+            <div class="flex items-start space-x-3 hidden" id="typingIndicator">
+                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-graduation-cap text-blue-600 text-sm"></i>
+                </div>
+                <div class="bg-slate-100 rounded-lg rounded-tl-none p-3">
+                    <div class="flex space-x-1">
+                        <div class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0ms;"></div>
+                        <div class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 150ms;"></div>
+                        <div class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 300ms;"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: TypingIndicator -->
+
+        </div>
+        <!-- @END_COMPONENT: MessagesContainer -->
+
+        <!-- @COMPONENT: MessageInput -->
+        <div class="border-t border-slate-200 p-4">
+            <form id="messageForm" class="flex space-x-3">
+                <div class="flex-1">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="messageInput"
+                            placeholder="Type your message here..." 
+                            class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                            data-implementation="Connect to Socket.IO for real-time messaging"
+                        />
+                        <!-- Validation error message -->
+                        <div id="validationError" class="hidden text-red-600 text-sm mt-1">
+                            <i class="fas fa-exclamation-circle mr-1"></i>
+                            <span data-bind="errorMessage">Please enter a valid message</span>
+                        </div>
+                    </div>
+                </div>
+                <button 
+                    type="submit" 
+                    id="sendButton"
+                    class="bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 flex items-center space-x-2"
+                    data-event="click:handleSendMessage"
+                    data-implementation="Should validate input and send via Socket.IO"
+                >
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Send</span>
+                </button>
+            </form>
+            
+            <!-- Quick action buttons for common queries -->
+            <div class="flex flex-wrap gap-2 mt-3">
+                <button class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm rounded-full transition-colors duration-200" data-mock="true">
+                    📚 Course Information
+                </button>
+                <button class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm rounded-full transition-colors duration-200" data-mock="true">
+                    🏫 Campus Tour
+                </button>
+                <button class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm rounded-full transition-colors duration-200" data-mock="true">
+                    📝 Admissions
+                </button>
+                <button class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm rounded-full transition-colors duration-200" data-mock="true">
+                    💰 Financial Aid
+                </button>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: MessageInput -->
+
+    </div>
+    <!-- @END_COMPONENT: ChatContainer -->
+
+    <!-- Contact Modal for phone/email validation -->
+    <!-- @COMPONENT: ContactModal -->
+    <div id="contactModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-lg max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-slate-800">Contact Information</h3>
+                <button id="closeModal" class="text-slate-400 hover:text-slate-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="contactForm" class="space-y-4">
+                <!-- Phone Number Input -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Phone Number</label>
+                    <input 
+                        type="tel" 
+                        id="phoneInput"
+                        placeholder="(555) 123-4567"
+                        class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        data-implementation="Validate with regex: /^\d{10}$/"
+                    />
+                    <div id="phoneError" class="hidden text-red-600 text-sm mt-1">
+                        <i class="fas fa-exclamation-circle mr-1"></i>
+                        Please enter a valid 10-digit phone number
+                    </div>
+                </div>
+
+                <!-- Email Input -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="emailInput"
+                        placeholder="student@university.edu"
+                        class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        data-implementation="Validate with regex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/"
+                    />
+                    <div id="emailError" class="hidden text-red-600 text-sm mt-1">
+                        <i class="fas fa-exclamation-circle mr-1"></i>
+                        Please enter a valid email address
+                    </div>
+                </div>
+
+                <div class="flex space-x-3 pt-4">
+                    <button 
+                        type="button" 
+                        id="cancelContact"
+                        class="flex-1 px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors duration-200"
+                    >
+                        Cancel
+                    </button>
+                    <button 
+                        type="submit" 
+                        class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-200"
+                        data-implementation="Should validate both fields before submission"
+                    >
+                        Save Contact
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: ContactModal -->
+
+    <script>
+        // TODO: Implement Socket.IO connection and real-time messaging
+        // TODO: Implement phone number validation with regex: /^\d{10}$/
+        // TODO: Implement email validation with regex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+        // TODO: Implement bot response logic based on message content
+        // TODO: Connect frontend to backend on port 5000
+        
+        (function() {
+            // Mock functionality for demonstration
+            const messageForm = document.getElementById('messageForm');
+            const messageInput = document.getElementById('messageInput');
+            const messagesContainer = document.getElementById('messagesContainer');
+            const typingIndicator = document.getElementById('typingIndicator');
+            const sendButton = document.getElementById('sendButton');
+            const contactModal = document.getElementById('contactModal');
+            
+            // Handle message submission
+            messageForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const message = messageInput.value.trim();
+                
+                if (message) {
+                    // Add user message to chat
+                    addUserMessage(message);
+                    
+                    // Clear input
+                    messageInput.value = '';
+                    
+                    // Show typing indicator
+                    showTypingIndicator();
+                    
+                    // Simulate bot response after delay
+                    setTimeout(() => {
+                        hideTypingIndicator();
+                        addBotResponse(message);
+                    }, 1500);
+                }
+            });
+            
+            // Handle Enter key submission
+            messageInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    messageForm.dispatchEvent(new Event('submit'));
+                }
+            });
+            
+            // Quick action button handlers
+            document.querySelectorAll('[data-mock="true"]').forEach(button => {
+                if (button.tagName === 'BUTTON') {
+                    button.addEventListener('click', function() {
+                        const text = this.textContent.trim();
+                        messageInput.value = text;
+                        messageForm.dispatchEvent(new Event('submit'));
+                    });
+                }
+            });
+            
+            function addUserMessage(message) {
+                const messageElement = document.createElement('div');
+                messageElement.className = 'flex items-start space-x-3 justify-end';
+                messageElement.innerHTML = `
+                    <div class="bg-blue-600 text-white rounded-lg rounded-tr-none p-3 max-w-md">
+                        <p>${message}</p>
+                        <span class="text-xs text-blue-200 mt-1 block">Just now</span>
+                    </div>
+                    <div class="w-8 h-8 bg-slate-300 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-user text-slate-600 text-sm"></i>
+                    </div>
+                `;
+                messagesContainer.appendChild(messageElement);
+                scrollToBottom();
+            }
+            
+            function addBotResponse(userMessage) {
+                // Simple bot response logic based on message content
+                let response = "I understand you're asking about that. Let me help you with more information.";
+                
+                if (userMessage.toLowerCase().includes('contact') || userMessage.toLowerCase().includes('phone') || userMessage.toLowerCase().includes('email')) {
+                    response = "I'd be happy to help you get in touch with the right department. Would you like to provide your contact information?";
+                    setTimeout(() => contactModal.classList.remove('hidden'), 1000);
+                }
+                
+                const messageElement = document.createElement('div');
+                messageElement.className = 'flex items-start space-x-3';
+                messageElement.innerHTML = `
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-graduation-cap text-blue-600 text-sm"></i>
+                    </div>
+                    <div class="bg-slate-100 rounded-lg rounded-tl-none p-3 max-w-md">
+                        <p class="text-slate-800">${response}</p>
+                        <span class="text-xs text-slate-500 mt-1 block">Just now</span>
+                    </div>
+                `;
+                messagesContainer.appendChild(messageElement);
+                scrollToBottom();
+            }
+            
+            function showTypingIndicator() {
+                typingIndicator.classList.remove('hidden');
+                scrollToBottom();
+            }
+            
+            function hideTypingIndicator() {
+                typingIndicator.classList.add('hidden');
+            }
+            
+            function scrollToBottom() {
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+            
+            // Contact modal handlers
+            document.getElementById('closeModal').addEventListener('click', () => {
+                contactModal.classList.add('hidden');
+            });
+            
+            document.getElementById('cancelContact').addEventListener('click', () => {
+                contactModal.classList.add('hidden');
+            });
+            
+            // Form validation examples
+            const phoneInput = document.getElementById('phoneInput');
+            const emailInput = document.getElementById('emailInput');
+            
+            phoneInput.addEventListener('blur', function() {
+                const phoneRegex = /^\d{10}$/;
+                const phone = this.value.replace(/\D/g, '');
+                const errorDiv = document.getElementById('phoneError');
+                
+                if (phone && !phoneRegex.test(phone)) {
+                    errorDiv.classList.remove('hidden');
+                } else {
+                    errorDiv.classList.add('hidden');
+                }
+            });
+            
+            emailInput.addEventListener('blur', function() {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                const errorDiv = document.getElementById('emailError');
+                
+                if (this.value && !emailRegex.test(this.value)) {
+                    errorDiv.classList.remove('hidden');
+                } else {
+                    errorDiv.classList.add('hidden');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
