@@ -48,6 +48,9 @@ Preferred communication style: Simple, everyday language.
 - Alliance University logo integration throughout the chat interface
 - Specific information about courses, fees, admissions, placements, and scholarships
 - Quick action buttons for common queries (B.Tech Programs, MBA, Admissions, Placements, etc.)
+- Interactive university facilities image with clickable hotspots (Academic Programs, Career Guidance, Campus Life, Scholarships)
+- Modal popups with detailed information for each facility section
+- Seamless integration between interactive image and chatbot functionality
 
 ### WebSocket Implementation
 - Custom WebSocket server on `/ws` path to avoid conflicts with Vite HMR

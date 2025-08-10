@@ -547,9 +547,204 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Initialize the chatbot application
     window.chatbotApp = new ChatbotApp();
+    
+    // Initialize interactive image functionality
+    initializeInteractiveImage();
 });
+
+// Interactive Image Functionality
+function initializeInteractiveImage() {
+    // Facility Information Database
+    const facilityInfo = {
+        'academic-programs': {
+            title: 'Academic Programs',
+            icon: '🎓',
+            description: 'Discover our comprehensive range of academic programs designed to shape future leaders and innovators.',
+            details: {
+                title: 'Programs Offered',
+                content: [
+                    'B.Tech (Computer Science, AI/ML, Aerospace, Mechanical, Civil, ECE)',
+                    'MBA (IACBE Accredited with multiple specializations)',
+                    'Law Programs (BA LLB, BBA LLB, LLM)',
+                    'Design Programs (UI/UX, Product Design)',
+                    'BCom, BBA, and PhD Programs',
+                    'Industry-aligned curriculum with practical exposure',
+                    'International collaborations and exchange programs'
+                ]
+            }
+        },
+        'career-guidance': {
+            title: 'Career Guidance',
+            icon: '👨‍💼',
+            description: 'Get comprehensive career guidance and placement support to launch your professional journey.',
+            details: {
+                title: 'Career Support Services',
+                content: [
+                    '800+ recruiting companies including Fortune 500',
+                    'Average placement package: ₹8.3 LPA',
+                    'Highest placement package: ₹60 LPA',
+                    'Dedicated Career Development Center',
+                    'Industry mentorship programs',
+                    'Resume building and interview preparation',
+                    'Internship opportunities with leading companies',
+                    'Entrepreneurship development programs'
+                ]
+            }
+        },
+        'campus-life': {
+            title: 'Campus Life',
+            icon: '🏛️',
+            description: 'Experience vibrant campus life with modern facilities and a thriving student community.',
+            details: {
+                title: 'Campus Facilities',
+                content: [
+                    '60-acre sprawling green campus',
+                    'State-of-the-art laboratories and research centers',
+                    'Modern library with extensive digital resources',
+                    'Sports facilities: cricket, football, basketball courts',
+                    'Comfortable hostel accommodation',
+                    'Multiple dining options and cafeterias',
+                    'Student activity centers and clubs',
+                    'Health center and wellness facilities'
+                ]
+            }
+        },
+        'scholarships': {
+            title: 'Scholarships',
+            icon: '💰',
+            description: 'Explore our generous scholarship programs totaling ₹6 crores in financial assistance.',
+            details: {
+                title: 'Scholarship Opportunities',
+                content: [
+                    '₹6 crores in total scholarship funding',
+                    'Merit-based scholarships up to 100% fee waiver',
+                    'Need-based financial assistance',
+                    'Sports excellence scholarships',
+                    'Cultural talent scholarships',
+                    'Alumni scholarship programs',
+                    'Government scholarship facilitation',
+                    'Easy EMI and payment plans available'
+                ]
+            }
+        }
+    };
+
+    // Setup hotspots
+    const hotspots = document.querySelectorAll('.hotspot');
+    hotspots.forEach(hotspot => {
+        hotspot.addEventListener('click', (e) => {
+            const section = e.currentTarget.getAttribute('data-section');
+            showModal(section, facilityInfo);
+        });
+
+        // Add hover effects
+        hotspot.addEventListener('mouseenter', (e) => {
+            e.currentTarget.style.transform = 'scale(1.2)';
+        });
+
+        hotspot.addEventListener('mouseleave', (e) => {
+            e.currentTarget.style.transform = 'scale(1)';
+        });
+    });
+
+    // Setup modal event listeners
+    setupModalEventListeners();
+}
+
+function showModal(section, facilityInfo) {
+    const info = facilityInfo[section];
+    if (!info) return;
+
+    const modal = document.getElementById('infoModal');
+    
+    // Update modal content
+    document.getElementById('modalTitle').textContent = info.title;
+    document.getElementById('modalIcon').textContent = info.icon;
+    document.getElementById('modalDescription').textContent = info.description;
+
+    const detailsContainer = document.getElementById('modalDetails');
+    detailsContainer.innerHTML = `
+        <h4>${info.details.title}</h4>
+        <ul>
+            ${info.details.content.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+    `;
+
+    // Show modal with animation
+    modal.style.display = 'block';
+    setTimeout(() => {
+        modal.style.opacity = '1';
+    }, 10);
+
+    // Track interaction
+    console.log(`User viewed information about: ${info.title}`);
+}
+
+function closeModal() {
+    const modal = document.getElementById('infoModal');
+    modal.style.opacity = '0';
+    setTimeout(() => {
+        modal.style.display = 'none';
+    }, 300);
+}
+
+function setupModalEventListeners() {
+    const modal = document.getElementById('infoModal');
+    
+    // Close button handlers
+    const closeButtons = [
+        document.getElementById('closeModal'),
+        document.getElementById('closeModalBtn')
+    ];
+
+    closeButtons.forEach(btn => {
+        if (btn) {
+            btn.addEventListener('click', closeModal);
+        }
+    });
+
+    // Close on background click
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.style.display === 'block') {
+            closeModal();
+        }
+    });
+
+    // Ask Chatbot button
+    const askChatbotBtn = document.getElementById('askChatbot');
+    if (askChatbotBtn) {
+        askChatbotBtn.addEventListener('click', () => {
+            closeModal();
+            openChatbot();
+        });
+    }
+}
+
+function openChatbot() {
+    // Open the chatbot if it exists
+    const chatbotToggle = document.getElementById('chatbotToggle');
+    const chatbotWindow = document.getElementById('chatbotWindow');
+    
+    if (chatbotToggle && chatbotWindow) {
+        chatbotWindow.classList.add('active');
+        chatbotToggle.style.display = 'none';
+        
+        // Focus on input field if available
+        const messageInput = document.getElementById('messageInput');
+        if (messageInput) {
+            setTimeout(() => messageInput.focus(), 500);
+        }
+    }
+}
 
 // Export for potential future integrations
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { ChatbotApp, universityDB };
+    module.exports = { ChatbotApp, universityDB, initializeInteractiveImage };
 }

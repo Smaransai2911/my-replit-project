@@ -73,6 +73,55 @@
         </div>
     </main>
 
+    <!-- Interactive University Image Section -->
+    <section class="university-facilities-section">
+        <div class="container">
+            <h2>Explore Our University</h2>
+            <p>Click on any section below to learn more about Alliance University facilities and programs</p>
+            
+            <div class="interactive-image-container">
+                <img src="attached_assets/image_1754802179931.png" alt="Alliance University Facilities" class="university-facilities-image" id="universityFacilitiesImage">
+                
+                <!-- Hotspot overlays positioned over each section -->
+                <div class="hotspot academic-programs-hotspot" data-section="academic-programs" title="Click to learn about Academic Programs">
+                    <div class="hotspot-pulse"></div>
+                    <div class="hotspot-label">Academic Programs</div>
+                </div>
+                <div class="hotspot career-guidance-hotspot" data-section="career-guidance" title="Click to learn about Career Guidance">
+                    <div class="hotspot-pulse"></div>
+                    <div class="hotspot-label">Career Guidance</div>
+                </div>
+                <div class="hotspot campus-life-hotspot" data-section="campus-life" title="Click to learn about Campus Life">
+                    <div class="hotspot-pulse"></div>
+                    <div class="hotspot-label">Campus Life</div>
+                </div>
+                <div class="hotspot scholarships-hotspot" data-section="scholarships" title="Click to learn about Scholarships">
+                    <div class="hotspot-pulse"></div>
+                    <div class="hotspot-label">Scholarships</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Information Modal -->
+    <div class="info-modal" id="infoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Section Information</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="modalIcon" class="modal-icon"></div>
+                <div id="modalDescription" class="modal-description"></div>
+                <div id="modalDetails" class="modal-details"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="askChatbot">Ask Chatbot for More Info</button>
+                <button class="btn-secondary" id="closeModalBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Chatbot Container -->
     <div class="chatbot-container" id="chatbotContainer">
         <!-- Chatbot Toggle Button -->
