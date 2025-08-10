@@ -307,7 +307,7 @@ class ChatbotApp {
         // Campus and Facilities
         if (message.includes('campus') || message.includes('tour') || message.includes('visit') || 
             message.includes('facilities') || message.includes('hostel') || message.includes('accommodation')) {
-            return `Our campus is amazing! 🏫\n\n**Campus Highlights:**\n• 60-acre green campus in Bangalore\n• Modern classrooms & laboratories\n• State-of-the-art library\n• Sports complex & gymnasium\n• Wi-Fi enabled campus\n• Multiple cafeterias\n\n**Hostels:**\n• Separate boys' & girls' hostels\n• Modern amenities & 24/7 security\n• Various room types available\n\n**Location:** Anekal, Bangalore (21km from city center)\n\nWould you like to schedule a campus visit?`;
+            return `Our campus is stunning! 🏫\n\n**Campus Highlights:**\n• 55+ acre green campus with beautiful architecture\n• Modern classrooms with state-of-the-art technology\n• Impressive main atrium with grand staircases\n• 50,000 sq ft library with seating for 1,000+ students\n• Sports complex, gymnasium & recreational facilities\n• Fully Wi-Fi enabled campus\n• Multiple dining options with 4 meal times daily\n\n**Hostels:**\n• 6 separate hostels for boys & girls\n• Single/double/triple sharing options\n• 24x7 internet, security & modern amenities\n• Hostel fees: ₹60,000-₹96,000\n\n**Location:** Chikkahagade Cross, Chandapura-Anekal Main Road, Bengaluru\n\nCheck out our Campus Gallery section above to see actual photos of our facilities! Would you like to schedule a campus visit?`;
         }
 
         // Placements and Careers
@@ -655,6 +655,16 @@ function initializeInteractiveImage() {
         });
     });
 
+    // Setup gallery functionality
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    galleryItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            const imageSrc = e.currentTarget.getAttribute('data-image');
+            const title = e.currentTarget.getAttribute('data-title');
+            showImagePreview(imageSrc, title);
+        });
+    });
+
     // Setup modal event listeners
     setupModalEventListeners();
 }
@@ -686,6 +696,51 @@ function showModal(section, facilityInfo) {
 
     // Track interaction
     console.log(`User viewed information about: ${info.title}`);
+}
+
+// Image preview function
+function showImagePreview(imageSrc, title) {
+    const modal = document.createElement('div');
+    modal.className = 'image-preview-modal';
+    modal.innerHTML = `
+        <div class="image-preview-content">
+            <button class="image-preview-close" aria-label="Close image preview">&times;</button>
+            <img src="${imageSrc}" alt="${title}" class="preview-image">
+            <div class="image-preview-caption">
+                <h3>${title}</h3>
+                <p>Alliance University Campus</p>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    
+    // Close functionality
+    const closeBtn = modal.querySelector('.image-preview-close');
+    closeBtn.addEventListener('click', () => {
+        document.body.removeChild(modal);
+    });
+    
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            document.body.removeChild(modal);
+        }
+    });
+    
+    // Escape key to close
+    document.addEventListener('keydown', function escapeHandler(e) {
+        if (e.key === 'Escape') {
+            if (document.body.contains(modal)) {
+                document.body.removeChild(modal);
+            }
+            document.removeEventListener('keydown', escapeHandler);
+        }
+    });
+    
+    // Animate in
+    setTimeout(() => {
+        modal.classList.add('show');
+    }, 10);
 }
 
 function closeModal() {

@@ -1,1 +1,1 @@
-{"name":"alliance-chatbot","version":"1.0.0","main":"server.js","scripts":{"start":"node server.js","dev":"node server.js"}}
+{"name":"alliance-chatbot","version":"1.0.0","main":"server.js","scripts":{"start":"node server.js","dev":"node server.js"},"dependencies":{"@anthropic-ai/sdk":"^0.37.0"}}

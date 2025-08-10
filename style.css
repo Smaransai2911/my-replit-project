@@ -801,6 +801,53 @@ body {
     }
 }
 
+/* Campus Hero Section */
+.campus-hero-section {
+    padding: 40px 0;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+}
+
+.campus-hero-content {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+}
+
+.campus-hero-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.campus-hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(30, 58, 138, 0.9));
+    color: white;
+    padding: 40px 30px 30px;
+    text-align: center;
+}
+
+.campus-hero-overlay h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.campus-hero-overlay p {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin: 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
 /* Interactive Information Cards Section */
 .university-info-section {
     padding: 60px 0;
@@ -824,7 +871,7 @@ body {
 
 .info-cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 30px;
     max-width: 1200px;
     margin: 0 auto;
@@ -834,13 +881,12 @@ body {
 .info-card {
     background: white;
     border-radius: 20px;
-    padding: 40px 30px;
-    text-align: center;
+    overflow: hidden;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
     cursor: pointer;
     position: relative;
-    overflow: hidden;
+    height: 320px;
     border: 2px solid transparent;
 }
 
@@ -857,37 +903,88 @@ body {
     border-color: #3b82f6;
 }
 
+.card-image-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.card-background-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover .card-background-image {
+    transform: scale(1.05);
+}
+
+.logo-background .card-background-image {
+    object-fit: contain;
+    background: linear-gradient(135deg, #1e3a8a, #3730a3);
+    padding: 40px;
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(30, 58, 138, 0.7) 100%);
+}
+
+.card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 30px;
+    color: white;
+    text-align: center;
+    z-index: 2;
+}
+
 .card-icon {
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 20px;
-    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 15px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2rem;
+    font-size: 1.5rem;
     color: white;
     transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.3);
 }
 
 .info-card:hover .card-icon {
     transform: scale(1.1);
-    background: linear-gradient(135deg, #1e40af, #3730a3);
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
 }
 
-.info-card h3 {
-    color: #1e3a8a;
-    font-size: 1.5rem;
+.card-content h3 {
+    color: white;
+    font-size: 1.4rem;
     font-weight: 600;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-.info-card p {
-    color: #64748b;
-    font-size: 1rem;
-    line-height: 1.5;
+.card-content p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    line-height: 1.4;
     margin-bottom: 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .card-hover-overlay {
@@ -896,13 +993,13 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(30, 64, 175, 0.9));
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.95), rgba(30, 64, 175, 0.95));
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
     transition: opacity 0.3s ease;
-    border-radius: 18px;
+    z-index: 3;
 }
 
 .info-card:hover .card-hover-overlay {
@@ -915,6 +1012,93 @@ body {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Campus Gallery Section */
+.campus-gallery-section {
+    padding: 60px 0;
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+}
+
+.campus-gallery-section h2 {
+    color: #1e3a8a;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.campus-gallery-section p {
+    text-align: center;
+    color: #64748b;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    height: 250px;
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-image {
+    transform: scale(1.05);
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(30, 58, 138, 0.9));
+    color: white;
+    padding: 25px 20px 20px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    transform: translateY(0);
+}
+
+.gallery-overlay h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.gallery-overlay p {
+    font-size: 0.9rem;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 /* Modal Styles */
@@ -1106,13 +1290,26 @@ body {
     }
 }
 
-/* Mobile responsive updates for info cards */
+/* Mobile responsive updates */
 @media (max-width: 768px) {
+    .campus-hero-image {
+        height: 300px;
+    }
+    
+    .campus-hero-overlay h2 {
+        font-size: 2rem;
+    }
+    
+    .campus-hero-overlay p {
+        font-size: 1rem;
+    }
+    
     .university-info-section {
         padding: 40px 0;
     }
     
-    .university-info-section h2 {
+    .university-info-section h2,
+    .campus-gallery-section h2 {
         font-size: 2rem;
     }
     
@@ -1123,17 +1320,31 @@ body {
     }
     
     .info-card {
-        padding: 30px 20px;
+        height: 280px;
+    }
+    
+    .card-content {
+        padding: 25px 20px;
     }
     
     .card-icon {
-        width: 60px;
-        height: 60px;
-        font-size: 1.5rem;
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
     }
     
-    .info-card h3 {
-        font-size: 1.3rem;
+    .card-content h3 {
+        font-size: 1.2rem;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 15px;
+    }
+    
+    .gallery-item {
+        height: 220px;
     }
     
     .modal-content {
@@ -1159,15 +1370,143 @@ body {
 }
 
 @media (max-width: 480px) {
-    .info-cards-grid {
+    .campus-hero-overlay {
+        padding: 30px 20px 20px;
+    }
+    
+    .campus-hero-overlay h2 {
+        font-size: 1.8rem;
+    }
+    
+    .info-cards-grid,
+    .gallery-grid {
         padding: 0 10px;
     }
     
     .info-card {
-        padding: 25px 15px;
+        height: 260px;
     }
     
-    .university-info-section h2 {
+    .card-content {
+        padding: 20px 15px;
+    }
+    
+    .university-info-section h2,
+    .campus-gallery-section h2 {
         font-size: 1.8rem;
+    }
+    
+    .gallery-item {
+        height: 200px;
+    }
+}
+
+/* Image Preview Modal */
+.image-preview-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.image-preview-modal.show {
+    opacity: 1;
+}
+
+.image-preview-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+}
+
+.image-preview-modal.show .image-preview-content {
+    transform: scale(1);
+}
+
+.image-preview-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.image-preview-close:hover {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.preview-image {
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    object-fit: contain;
+    display: block;
+}
+
+.image-preview-caption {
+    padding: 20px 25px;
+    background: linear-gradient(135deg, #1e3a8a, #3730a3);
+    color: white;
+    text-align: center;
+}
+
+.image-preview-caption h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.image-preview-caption p {
+    font-size: 1rem;
+    margin: 0;
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .image-preview-content {
+        max-width: 95%;
+        max-height: 95%;
+    }
+    
+    .preview-image {
+        max-height: 60vh;
+    }
+    
+    .image-preview-caption {
+        padding: 15px 20px;
+    }
+    
+    .image-preview-caption h3 {
+        font-size: 1.2rem;
+    }
+    
+    .image-preview-caption p {
+        font-size: 0.9rem;
     }
 }
