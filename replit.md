@@ -1,6 +1,6 @@
 # Overview
 
-This is a full-stack chatbot application for a university (Alliance University) built with React frontend and Node.js backend. The chatbot serves as a university assistant that can help with information about courses, admissions, campus facilities, and more. It features real-time communication via WebSockets, contact information collection with validation, and a modern UI built with shadcn/ui components.
+This is a full-stack chatbot application specifically designed for Alliance University, Bangalore. The chatbot serves as an intelligent virtual assistant that helps prospective and current students with comprehensive information about courses, admissions, placements, campus facilities, scholarships, and more. It features real-time communication via WebSockets, automated contact collection, phone/email validation, and Alliance University branded UI with the university logo.
 
 # User Preferences
 
@@ -42,28 +42,39 @@ Preferred communication style: Simple, everyday language.
 
 ## Key Design Decisions
 
+### Alliance University Specific Features
+- Custom branded bot responses for Alliance University programs (B.Tech, MBA, Law, etc.)
+- Real-time phone number and email validation with appropriate Alliance-specific responses
+- Alliance University logo integration throughout the chat interface
+- Specific information about courses, fees, admissions, placements, and scholarships
+- Quick action buttons for common queries (B.Tech Programs, MBA, Admissions, Placements, etc.)
+
 ### WebSocket Implementation
 - Custom WebSocket server on `/ws` path to avoid conflicts with Vite HMR
 - Session-based message tracking without requiring user authentication
 - Typing indicators and real-time message delivery
+- Alliance-specific bot intelligence with university information
 
 ### Component Architecture
 - Modular UI components following shadcn/ui patterns
 - Custom components for chat-specific functionality (MessageBubble, TypingIndicator, ContactModal)
+- Alliance University logo integration in bot avatars and headers
 - Form validation with regex patterns for phone and email validation
 
 ### Data Validation
-- Phone number validation: 10-digit format
-- Email validation: Standard email regex pattern
+- Phone number validation: 10-digit format with Alliance University contact information
+- Email validation: Standard email regex pattern with university-specific responses
 - Zod schemas for type-safe data validation throughout the application
 
 ### Responsive Design
 - Mobile-first approach with Tailwind CSS
 - Custom hooks for mobile detection
 - Responsive chat interface optimized for both desktop and mobile
+- Alliance University branding and color scheme
 
 ### Development Experience
 - TypeScript throughout the stack for type safety
 - Hot module replacement with Vite
 - Path aliases for clean import statements
 - ESM modules for modern JavaScript features
+- Custom SVG logo for Alliance University branding

@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Send, GraduationCap } from "lucide-react";
+import allianceLogo from "@/assets/alliance-logo.svg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MessageBubble } from "@/components/ui/message-bubble";
@@ -8,10 +9,12 @@ import { ContactModal } from "@/components/ui/contact-modal";
 import { useWebSocket } from "@/hooks/use-websocket";
 
 const QUICK_ACTIONS = [
-  "📚 Course Information",
-  "🏫 Campus Tour", 
-  "📝 Admissions",
-  "💰 Financial Aid"
+  "📚 B.Tech Programs",
+  "💼 MBA Program", 
+  "📝 Admissions Process",
+  "🎯 Placements & Careers",
+  "🏆 Scholarships",
+  "🏫 Campus Tour"
 ];
 
 export default function Chat() {
@@ -60,13 +63,17 @@ export default function Chat() {
       {/* Chat Header */}
       <header className="bg-blue-600 text-white p-4 shadow-sm">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
-            <GraduationCap className="text-blue-600 text-lg" />
+          <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center overflow-hidden">
+            <img 
+              src={allianceLogo} 
+              alt="Alliance University Logo" 
+              className="w-8 h-8 object-contain"
+            />
           </div>
           <div>
-            <h1 className="text-lg font-semibold">University Assistant</h1>
+            <h1 className="text-lg font-semibold">Alliance University Assistant</h1>
             <p className="text-blue-100 text-sm">
-              {isConnected ? 'Online • Ready to help' : 'Connecting...'}
+              {isConnected ? 'Online • Ready to help with admissions & courses' : 'Connecting...'}
             </p>
           </div>
         </div>
