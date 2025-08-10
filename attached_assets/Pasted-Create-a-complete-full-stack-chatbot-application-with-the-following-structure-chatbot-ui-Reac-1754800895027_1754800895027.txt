@@ -1,0 +1,54 @@
+Create a complete full-stack chatbot application with the following structure:
+
+📂 chatbot-ui  (React frontend using Vite)
+  ├── package.json  (React + Vite dependencies)
+  ├── vite.config.js
+  ├── index.html
+  └── src/
+      ├── main.jsx  // Entry point that renders ChatWidget
+      ├── ChatWidget.jsx  // Main chatbot component
+      ├── chat.css  // Chatbot styles
+      └── assets/
+          └── university-logo.png  // Placeholder image for Alliance University logo
+
+Frontend requirements:
+1. ChatWidget.jsx should:
+   - Render a chat window with bot and user messages
+   - Show a bot avatar (using university-logo.png) next to bot messages
+   - Include a typing indicator when the bot is preparing a response
+   - Support quick replies (buttons) sent from backend
+   - Validate phone numbers (10 digits) and email addresses with regex
+   - Allow sending messages via "Enter" key or Send button
+2. Style the chat with chat.css:
+   - Rounded message bubbles
+   - Bot bubbles aligned left with avatar, user bubbles aligned right
+   - Clean, mobile-friendly UI with dark theme
+3. main.jsx should import and render ChatWidget inside a root div
+
+📂 chatbot-server  (Node.js backend using Express + Socket.IO)
+  ├── package.json  (dependencies: express, socket.io, cors)
+  └── server.js  // Backend chatbot logic
+
+Backend requirements:
+1. server.js should:
+   - Use Express and Socket.IO
+   - Handle `userMessage` events from frontend
+   - Simulate typing by emitting a `typing` event before sending the bot reply
+   - Respond according to rules:
+       - If the message is a valid 10-digit phone number → reply "✅ Phone number accepted!"
+       - If the message is a valid email → reply "📧 Email looks good!"
+       - If the message contains "hello" → reply "Hi! Please share your phone number."
+       - Otherwise → reply "I didn't understand, can you try again?"
+   - Optionally send quick-reply buttons (e.g., ["Admissions", "Placements", "Courses"])
+
+Connection:
+- Frontend should connect to backend at `http://localhost:5000` using socket.io-client
+
+Assets:
+- Place a placeholder image in src/assets/university-logo.png
+- I will replace this file later with the real Alliance University logo
+
+Run instructions:
+- In chatbot-server, run `node server.js` to start backend
+- In chatbot-ui, run `npm run dev` to start frontend
+- Access the chatbot in the browser, type "hello", then test phone/email validation

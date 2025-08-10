@@ -1,0 +1,23 @@
+import { GraduationCap } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+interface TypingIndicatorProps {
+  className?: string;
+}
+
+export function TypingIndicator({ className }: TypingIndicatorProps) {
+  return (
+    <div className={cn("flex items-start space-x-3", className)}>
+      <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+        <GraduationCap className="text-blue-600 w-4 h-4" />
+      </div>
+      <div className="bg-slate-100 rounded-lg rounded-tl-none p-3">
+        <div className="flex space-x-1">
+          <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+          <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+          <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+        </div>
+      </div>
+    </div>
+  );
+}
