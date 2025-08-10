@@ -7,6 +7,8 @@
     </linearGradient>
   </defs>
   
+  <title>Alliance University Logo</title>
+  
   <!-- Background circle -->
   <circle cx="50" cy="50" r="48" fill="url(#allianceGradient)" stroke="#ffffff" stroke-width="2"/>
   

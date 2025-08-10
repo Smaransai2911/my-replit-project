@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alliance University - Virtual Assistant</title>
+    <meta name="description" content="Get instant assistance with Alliance University admissions, courses, and campus information through our intelligent chatbot.">
+    
+    <!-- Open Graph tags for social media -->
+    <meta property="og:title" content="Alliance University - Virtual Assistant">
+    <meta property="og:description" content="Get instant assistance with Alliance University admissions, courses, and campus information.">
+    <meta property="og:type" content="website">
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <img src="images/university-logo.svg" alt="Alliance University Logo" class="logo" id="universityLogo">
+                    <div class="header-text">
+                        <h1>Alliance University</h1>
+                        <p>Virtual Assistant</p>
+                    </div>
+                </div>
+                <div class="header-info">
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 80 4619 9000</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>enquiry@alliance.edu.in</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="hero-section">
+                <h2>Welcome to Alliance University</h2>
+                <p>Your journey to excellence starts here. Get instant assistance with admissions, courses, campus facilities, and more through our intelligent virtual assistant.</p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Academic Programs</h3>
+                        <p>B.Tech, MBA, Law, Design & more</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Career Guidance</h3>
+                        <p>Placement support & industry connections</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-university"></i>
+                        <h3>Campus Life</h3>
+                        <p>Modern facilities & vibrant community</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <h3>Scholarships</h3>
+                        <p>₹6 crores in financial assistance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chatbot Container -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <!-- Chatbot Toggle Button -->
+        <div class="chatbot-toggle" id="chatbotToggle">
+            <i class="fas fa-comments" id="chatIcon"></i>
+            <i class="fas fa-times" id="closeIcon" style="display: none;"></i>
+            <div class="pulse-ring"></div>
+        </div>
+
+        <!-- Chatbot Window -->
+        <div class="chatbot-window" id="chatbotWindow">
+            <!-- Chatbot Header -->
+            <div class="chatbot-header">
+                <div class="bot-avatar">
+                    <img src="images/university-logo.svg" alt="Alliance Bot" class="bot-logo">
+                </div>
+                <div class="bot-info">
+                    <h3>Alliance Assistant</h3>
+                    <span class="status">Online • Ready to help</span>
+                </div>
+                <div class="chatbot-controls">
+                    <button class="control-btn" id="clearChatBtn" title="Clear Chat">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button class="control-btn" id="minimizeBtn" title="Minimize">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <div class="bot-message">
+                        <div class="message-avatar">
+                            <img src="images/university-logo.svg" alt="Bot">
+                        </div>
+                        <div class="message-content">
+                            <div class="message-bubble bot-bubble">
+                                <p>Hello! Welcome to Alliance University. I'm here to assist you with admissions, courses, and campus information. 🎓</p>
+                                <span class="message-time">Just now</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                <div class="message-avatar">
+                    <img src="images/university-logo.svg" alt="Bot">
+                </div>
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Quick Suggestions -->
+            <div class="quick-suggestions" id="quickSuggestions">
+                <div class="suggestion-chip" data-message="Tell me about B.Tech programs">B.Tech Programs</div>
+                <div class="suggestion-chip" data-message="MBA admission process">MBA Admissions</div>
+                <div class="suggestion-chip" data-message="Campus facilities">Campus Tour</div>
+                <div class="suggestion-chip" data-message="Scholarship information">Scholarships</div>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-area">
+                <div class="input-container">
+                    <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off">
+                    <button id="sendButton" class="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-footer">
+                    <small>Powered by Alliance University AI Assistant</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Initializing Assistant...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
